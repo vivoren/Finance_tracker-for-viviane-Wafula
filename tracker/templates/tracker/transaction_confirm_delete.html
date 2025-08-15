@@ -1,0 +1,18 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Transaction Confirm Delete - Personal Finance Tracker{% endblock %}
+
+{% block content %}
+<h1>Confirm Delete Transaction</h1>
+<p>Are you sure you want to delete the following transaction?</p>
+<ul>
+    <li><strong>Date:</strong> {{ transaction.date }}</li>
+    <li><strong>Description:</strong> {{ transaction.description }}</li>
+    <li><strong>Amount:</strong> {{ transaction.amount }}</li>
+</ul>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm Delete</button>
+</form>
+<a href="{% url 'tracker:transaction_list' %}">Cancel</a>
+{% endblock %}

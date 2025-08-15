@@ -1,0 +1,13 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Transaction Detail - Personal Finance Tracker{% endblock %}
+
+{% block content %}
+<h1>Transaction Detail</h1>
+<p><strong>Date:</strong> {{ transaction.date }}</p>
+<p><strong>Description:</strong> {{ transaction.description }}</p>
+<p><strong>Amount:</strong> {{ transaction.amount }}</p>
+<a href="{% url 'tracker:edit_transaction' transaction.pk %}">Edit</a>
+<a href="{% url 'tracker:delete_transaction' transaction.pk %}">Delete</a>
+<a href="{% url 'tracker:transaction_list' %}">Back to Transaction List</a>
+{% endblock %}

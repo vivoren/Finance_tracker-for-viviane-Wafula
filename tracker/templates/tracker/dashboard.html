@@ -1,0 +1,31 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Dashboard - Personal Finance Tracker{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Dashboard</h1>
+    <p>Welcome, {{ user.username }}!</p>
+
+    <h3>Summary</h3>
+    <ul>
+        <li>Total Income: {{ total_income|default:0 }}</li>
+        <li>Total Expenses: {{ total_expenses|default:0 }}</li>
+        <li>Net Savings: {{ net_savings|default:0 }}</li>
+        <li>Balance: {{ balance|default:0 }}</li>
+    </ul>
+
+    <h3>Recent Transactions</h3>
+    <ul>
+        {% for transaction in recent_transactions %}
+            <li>{{ transaction.date }} - {{ transaction.description }}: {{ transaction.amount }}</li>
+        {% empty %}
+            <li>No recent transactions.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'tracker:transaction_list' %}">View all transactions</a>
+</div>
+{% endblock %}
+
+

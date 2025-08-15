@@ -1,0 +1,13 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}{% if form.instance.pk %}Edit Transaction - Personal Finance Tracker{% else %}New Transaction - Personal Finance Tracker{% endif %}{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Edit Transaction{% else %}New Transaction{% endif %}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">{% if form.instance.pk %}Update Transaction{% else %}Create Transaction{% endif %}</button>
+</form>
+<a href="{% url 'tracker:transaction_list' %}">Back to Transaction List</a>
+{% endblock %}

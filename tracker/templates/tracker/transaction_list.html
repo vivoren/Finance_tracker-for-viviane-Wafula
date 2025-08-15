@@ -1,0 +1,22 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Transaction List - Personal Finance Tracker{% endblock %}
+
+{% block content %}
+<h1>Transaction List</h1>
+<a href="{% url 'tracker:transaction_create' %}">Add Transaction</a>
+<ul>
+    {% for transaction in user.profile.all_transactions %}
+    <li>
+        <strong>Date:</strong> {{ transaction.date }} <br>
+        <strong>Description:</strong> {{ transaction.description }} <br>
+        <strong>Amount:</strong> {{ transaction.amount }}
+        <a href="{% url 'tracker:transaction_detail' transaction.pk %}">View Details</a>
+        <a href="{% url 'tracker:edit_transaction' transaction.pk %}">Edit</a>
+        <a href="{% url 'tracker:delete_transaction' transaction.pk %}">Delete</a>
+    </li>
+    {% empty %}
+    <li>No transactions found.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

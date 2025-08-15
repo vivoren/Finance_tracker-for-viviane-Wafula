@@ -1,0 +1,17 @@
+{% extends 'tracker/base.html' %}
+
+{% block title %}Category Confirm Delete - Personal Finance Tracker{% endblock %}
+
+{% block content %}
+<h1>Confirm Delete Category</h1>
+<p>Are you sure you want to delete the following category?</p>
+<ul>
+    <li><strong>Name:</strong> {{ category.name }}</li>
+    <li><strong>Description:</strong> {{ category.description }}</li>
+</ul>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm Delete</button>
+</form>
+<a href="{% url 'tracker:category_list' %}">Cancel</a>
+{% endblock %}
